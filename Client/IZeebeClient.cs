@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -315,7 +315,7 @@ public interface IZeebeClient : IJobClient, IDisposable
     ///     a builder for the command.
     /// </returns>
     IBroadcastSignalCommandStep1 NewBroadcastSignalCommand();
-    
+
     /// <summary>
     /// Command to delete a resource.
     /// </summary>
@@ -326,7 +326,7 @@ public interface IZeebeClient : IJobClient, IDisposable
     ///  .Send();
     /// </code>
     /// </example>
-    /// <param name="resourceKey"></param>
+    /// <param name="resourceKey">the key of the resource to delete.</param>
     /// <returns>
     ///     a builder for the command.
     /// </returns>

@@ -43,8 +43,8 @@ internal class DeleteResourceCommand(GatewayClient client, IAsyncRetryStrategy a
         return await Send(token: cancellationToken);
     }
 
-    public async Task<IDeleteResourceResponse> SendWithRetry(TimeSpan? timespan = null, CancellationToken token = default)
+    public async Task<IDeleteResourceResponse> SendWithRetry(TimeSpan? timeout = null, CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, token));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 }

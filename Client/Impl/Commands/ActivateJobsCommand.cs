@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
@@ -14,8 +14,8 @@ namespace Zeebe.Client.Impl.Commands;
 internal class ActivateJobsCommand(GatewayClient client, IAsyncRetryStrategy asyncRetryStrategy)
     : IActivateJobsCommandStep1, IActivateJobsCommandStep2, IActivateJobsCommandStep3
 {
-    private readonly JobActivator activator = new (client);
-    public ActivateJobsRequest Request { get; } = new ();
+    private readonly JobActivator activator = new(client);
+    public ActivateJobsRequest Request { get; } = new();
 
     public IActivateJobsCommandStep2 JobType(string jobType)
     {
@@ -86,9 +86,9 @@ internal class ActivateJobsCommand(GatewayClient client, IAsyncRetryStrategy asy
         return await Send(token: cancellationToken);
     }
 
-    public async Task<IActivateJobsResponse> SendWithRetry(TimeSpan? timespan,
-        CancellationToken cancellationToken = default)
+    public async Task<IActivateJobsResponse> SendWithRetry(TimeSpan? timeout = null,
+        CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, cancellationToken));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 }

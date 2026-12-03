@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,7 +27,7 @@ namespace Zeebe.Client.Impl.Commands;
 public class TopologyRequestCommand(Gateway.GatewayClient client, IAsyncRetryStrategy asyncRetryStrategy)
     : ITopologyRequestStep1
 {
-    private readonly TopologyRequest request = new ();
+    private readonly TopologyRequest request = new();
 
     public async Task<ITopology> Send(TimeSpan? timeout = null, CancellationToken token = default)
     {
@@ -37,9 +37,9 @@ public class TopologyRequestCommand(Gateway.GatewayClient client, IAsyncRetryStr
         return new Topology(response);
     }
 
-    public async Task<ITopology> SendWithRetry(TimeSpan? timespan = null, CancellationToken token = default)
+    public async Task<ITopology> SendWithRetry(TimeSpan? timeout = null, CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, token));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 
     public async Task<ITopology> Send(CancellationToken cancellationToken)

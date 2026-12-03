@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -30,7 +30,7 @@ namespace Zeebe.Client.Impl.Commands;
 public class DeployResourceCommand(Gateway.GatewayClient client, IAsyncRetryStrategy asyncRetryStrategy)
     : IDeployResourceCommandBuilderStep2
 {
-    private readonly DeployResourceRequest request = new ();
+    private readonly DeployResourceRequest request = new();
 
     public IDeployResourceCommandBuilderStep2 AddResourceBytes(byte[] resourceBytes, string resourceName)
     {
@@ -83,10 +83,10 @@ public class DeployResourceCommand(Gateway.GatewayClient client, IAsyncRetryStra
         return await Send(token: cancellationToken);
     }
 
-    public async Task<IDeployResourceResponse> SendWithRetry(TimeSpan? timespan = null,
+    public async Task<IDeployResourceResponse> SendWithRetry(TimeSpan? timeout = null,
         CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, token));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 
     private void AddResource(ByteString resource, string resourceName)

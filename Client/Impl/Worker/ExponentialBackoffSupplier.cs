@@ -19,7 +19,7 @@ namespace Zeebe.Client.Impl.Worker;
 /// The next delay is calculated by clamping the multiplied delay between <c>minDelay</c> and <c>maxDelay</c>,
 /// and then adding a random jitter:
 /// </para>
-/// <c>max(min(maxDelay, currentDelay * backoffFactor), minDelay) + jitter</c>
+/// <para><c>max(min(maxDelay, currentDelay * backoffFactor), minDelay) + jitter</c>.</para>
 /// <para>The final result is ensured to be non-negative and rounded.</para>
 /// </remarks>
 internal sealed class ExponentialBackoffSupplier : IBackoffSupplier
@@ -62,4 +62,3 @@ internal sealed class ExponentialBackoffSupplier : IBackoffSupplier
         return (long)Math.Round(next);
     }
 }
-

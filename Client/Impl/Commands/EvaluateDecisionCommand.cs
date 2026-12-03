@@ -27,7 +27,7 @@ namespace Zeebe.Client.Impl.Commands;
 public class EvaluateDecisionCommand(Gateway.GatewayClient client, IAsyncRetryStrategy asyncRetryStrategy)
     : IEvaluateDecisionCommandStep1, IEvaluateDecisionCommandStep1.IEvaluateDecisionCommandStep2
 {
-    private readonly EvaluateDecisionRequest request = new ();
+    private readonly EvaluateDecisionRequest request = new();
 
     public IEvaluateDecisionCommandStep1.IEvaluateDecisionCommandStep2 DecisionId(string decisionId)
     {
@@ -60,10 +60,10 @@ public class EvaluateDecisionCommand(Gateway.GatewayClient client, IAsyncRetrySt
         return await Send(token: cancellationToken);
     }
 
-    public async Task<IEvaluateDecisionResponse> SendWithRetry(TimeSpan? timespan = null,
+    public async Task<IEvaluateDecisionResponse> SendWithRetry(TimeSpan? timeout = null,
         CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, token));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 
     public IEvaluateDecisionCommandStep1.IEvaluateDecisionCommandStep2 Variables(string variables)

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using Zeebe.Client.Api.Responses;
 
 namespace Zeebe.Client.Api.Commands;
@@ -17,8 +17,8 @@ public interface ICreateProcessInstanceCommandStep1
     /// Set the key of the process to create an instance of. The key is assigned by the broker while
     /// deploying the process. It can be picked from the deployment or process event.
     /// </summary>
-    /// <param name="processDefinitionKey">the key of the process</param>
-    /// <returns>the builder for this command</returns>
+    /// <param name="processDefinitionKey">the key of the process.</param>
+    /// <returns>the builder for this command.</returns>
     ICreateProcessInstanceCommandStep3 ProcessDefinitionKey(long processDefinitionKey);
 }
 
@@ -63,8 +63,8 @@ public interface ICreateProcessInstanceCommandStep3 : IFinalCommandWithRetryStep
     /// process start at the given {@code elementId}, if possible. This method can be called more
     /// than once to simultaneously start at different elements in different branches of the process.
     /// </summary>
-    /// <param name="elementId">the id of the BPMN element where to start the process instance</param>
-    /// <returns>the builder for this command</returns>
+    /// <param name="elementId">the id of the BPMN element where to start the process instance.</param>
+    /// <returns>the builder for this command.</returns>
     ICreateProcessInstanceCommandStep3 StartBeforeElement(string elementId);
 
     /// <summary>
