@@ -15,7 +15,7 @@ public class ResolveIncidentCommand(
     long incidentKey)
     : IResolveIncidentCommandStep1
 {
-    private readonly ResolveIncidentRequest request = new ()
+    private readonly ResolveIncidentRequest request = new()
     {
         IncidentKey = incidentKey
     };
@@ -33,9 +33,9 @@ public class ResolveIncidentCommand(
         return await Send(token: cancellationToken);
     }
 
-    public async Task<IResolveIncidentResponse> SendWithRetry(TimeSpan? timespan = null,
+    public async Task<IResolveIncidentResponse> SendWithRetry(TimeSpan? timeout = null,
         CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, token));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 }

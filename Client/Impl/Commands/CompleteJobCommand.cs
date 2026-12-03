@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,7 +28,7 @@ namespace Zeebe.Client.Impl.Commands;
 internal class CompleteJobCommand(GatewayClient client, IAsyncRetryStrategy asyncRetryStrategy, long jobKey)
     : ICompleteJobCommandStep1
 {
-    private readonly CompleteJobRequest request = new ()
+    private readonly CompleteJobRequest request = new()
     {
         JobKey = jobKey
     };
@@ -51,8 +51,8 @@ internal class CompleteJobCommand(GatewayClient client, IAsyncRetryStrategy asyn
         return await Send(token: cancellationToken);
     }
 
-    public async Task<ICompleteJobResponse> SendWithRetry(TimeSpan? timespan = null, CancellationToken token = default)
+    public async Task<ICompleteJobResponse> SendWithRetry(TimeSpan? timeout = null, CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, token));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 }

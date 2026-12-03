@@ -16,7 +16,7 @@ public class CreateProcessInstanceCommand(Gateway.GatewayClient client, IAsyncRe
 {
     private const int LatestVersionValue = -1;
 
-    private readonly CreateProcessInstanceRequest request = new ();
+    private readonly CreateProcessInstanceRequest request = new();
 
     public ICreateProcessInstanceCommandStep2 BpmnProcessId(string bpmnProcessId)
     {
@@ -78,9 +78,9 @@ public class CreateProcessInstanceCommand(Gateway.GatewayClient client, IAsyncRe
         return await Send(token: cancellationToken);
     }
 
-    public async Task<IProcessInstanceResponse> SendWithRetry(TimeSpan? timespan = null,
+    public async Task<IProcessInstanceResponse> SendWithRetry(TimeSpan? timeout = null,
         CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, token));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 }

@@ -1,4 +1,4 @@
-﻿namespace Zeebe.Client.Api.Responses;
+namespace Zeebe.Client.Api.Responses;
 
 /// <summary>
 ///     Response for broadcasting a signal.

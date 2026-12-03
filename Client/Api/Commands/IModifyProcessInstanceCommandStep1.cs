@@ -1,4 +1,4 @@
-﻿using Zeebe.Client.Api.Responses;
+using Zeebe.Client.Api.Responses;
 
 namespace Zeebe.Client.Api.Commands;
 

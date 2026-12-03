@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Threading;
 using System.Threading.Tasks;
 using GatewayProtocol;
@@ -17,7 +17,7 @@ internal class ModifyProcessInstanceCommand(
     : IModifyProcessInstanceCommandStep1,
         IModifyProcessInstanceCommandStep3
 {
-    private readonly ModifyProcessInstanceRequest request = new ()
+    private readonly ModifyProcessInstanceRequest request = new()
     {
         ProcessInstanceKey = processInstanceKey
     };

@@ -57,8 +57,6 @@ public interface IZeebeSecureClientBuilder : IZeebeClientFinalBuildStep
     /// </summary>
     /// <returns>the builder to create a secure client.</returns>
     IZeebeSecureClientBuilder AllowUntrustedCertificates();
-
-
 }
 
 public interface IZeebeClientFinalBuildStep

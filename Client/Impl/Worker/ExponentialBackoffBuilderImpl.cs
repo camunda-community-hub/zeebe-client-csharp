@@ -46,4 +46,3 @@ internal sealed class ExponentialBackoffBuilderImpl : IExponentialBackoffBuilder
         return new ExponentialBackoffSupplier(minDelay, maxDelay, backoffFactor, jitterFactor, random);
     }
 }
-
