@@ -98,6 +98,7 @@ public class ClosedGatewayClient : Gateway.GatewayClient
         throw new ObjectDisposedException(ZeebeClientWasAlreadyDisposed);
     }
 
+    [Obsolete]
     public override DeployProcessResponse DeployProcess(DeployProcessRequest request, Metadata headers = null,
         DateTime? deadline = null,
         CancellationToken cancellationToken = default)
@@ -105,11 +106,13 @@ public class ClosedGatewayClient : Gateway.GatewayClient
         throw new ObjectDisposedException(ZeebeClientWasAlreadyDisposed);
     }
 
+    [Obsolete]
     public override DeployProcessResponse DeployProcess(DeployProcessRequest request, CallOptions options)
     {
         throw new ObjectDisposedException(ZeebeClientWasAlreadyDisposed);
     }
 
+    [Obsolete]
     public override AsyncUnaryCall<DeployProcessResponse> DeployProcessAsync(DeployProcessRequest request,
         Metadata headers = null, DateTime? deadline = null,
         CancellationToken cancellationToken = default)
@@ -117,6 +120,7 @@ public class ClosedGatewayClient : Gateway.GatewayClient
         throw new ObjectDisposedException(ZeebeClientWasAlreadyDisposed);
     }
 
+    [Obsolete]
     public override AsyncUnaryCall<DeployProcessResponse> DeployProcessAsync(DeployProcessRequest request,
         CallOptions options)
     {

@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using GatewayProtocol;
 using NUnit.Framework;
@@ -208,7 +208,7 @@ public class ModifyProcessInstanceTest : BaseZeebeTest
                     {
                         new List<ModifyProcessInstanceRequest.Types.VariableInstruction>
                         {
-                            new () { Variables = TestVariables, ScopeId = TestScopeId }
+                            new() { Variables = TestVariables, ScopeId = TestScopeId }
                         }
                     }
                 }
@@ -245,7 +245,7 @@ public class ModifyProcessInstanceTest : BaseZeebeTest
                     {
                         new List<ModifyProcessInstanceRequest.Types.VariableInstruction>
                         {
-                            new () { Variables = TestVariables, ScopeId = TestScopeId }
+                            new() { Variables = TestVariables, ScopeId = TestScopeId }
                         }
                     }
                 }

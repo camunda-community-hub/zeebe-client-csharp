@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -53,7 +53,7 @@ public class DeleteResourcTest : BaseZeebeTest
         // when
         var task = ZeebeClient.NewDeleteResourceCommand(resourceKey).Send(TimeSpan.Zero);
         var aggregateException = Assert.Throws<AggregateException>(() => task.Wait());
-        var rpcException = (RpcException) aggregateException.InnerExceptions[0];
+        var rpcException = (RpcException)aggregateException.InnerExceptions[0];
 
         // then
         Assert.AreEqual(StatusCode.DeadlineExceeded, rpcException.Status.StatusCode);

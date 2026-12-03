@@ -12,7 +12,7 @@ namespace Zeebe.Client.Impl.Commands;
 public class UpdateJobTimeoutCommand(Gateway.GatewayClient client, IAsyncRetryStrategy asyncRetryStrategy, long jobKey)
     : IUpdateJobTimeoutCommandStep1, IUpdateJobTimeoutCommandStep2
 {
-    private readonly UpdateJobTimeoutRequest request = new ()
+    private readonly UpdateJobTimeoutRequest request = new()
     {
         JobKey = jobKey
     };

@@ -123,4 +123,20 @@ public class CamundaCloudTokenProviderTest
         // then
         Assert.AreEqual(2, MessageHandlerStub.RequestCount);
     }
+
+    [Test]
+    public void ShouldDisposeFreshInstanceWithoutHttpMessageHandler()
+    {
+        // given
+        var freshProvider = new CamundaCloudTokenProviderBuilder()
+            .UseAuthServer(_requestUri)
+            .UseClientId(_clientId)
+            .UseClientSecret(_clientSecret)
+            .UseAudience(_audience)
+            .UsePath(TokenStoragePath)
+            .Build();
+
+        // when / then
+        Assert.DoesNotThrow(() => freshProvider.Dispose());
+    }
 }

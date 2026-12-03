@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,7 +28,7 @@ namespace Zeebe.Client.Impl.Commands;
 public class BroadcastSignalCommand(GatewayClient client, IAsyncRetryStrategy asyncRetryStrategy)
     : IBroadcastSignalCommandStep1, IBroadcastSignalCommandStep2
 {
-    private readonly BroadcastSignalRequest request = new ();
+    private readonly BroadcastSignalRequest request = new();
 
     public IBroadcastSignalCommandStep2 SignalName(string signalName)
     {
@@ -55,10 +55,10 @@ public class BroadcastSignalCommand(GatewayClient client, IAsyncRetryStrategy as
         return await Send(token: cancellationToken);
     }
 
-    public async Task<IBroadcastSignalResponse> SendWithRetry(TimeSpan? timespan = null,
+    public async Task<IBroadcastSignalResponse> SendWithRetry(TimeSpan? timeout = null,
         CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, token));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 
     public IBroadcastSignalCommandStep2 AddTenantId(string tenantId)

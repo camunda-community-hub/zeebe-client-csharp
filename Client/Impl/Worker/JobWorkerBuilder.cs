@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -35,9 +35,9 @@ public class JobWorkerBuilder(
     private bool autoCompletion;
     private TimeSpan pollInterval;
     public bool GrpcStreamEnabled { get; private set; }
-    internal JobActivator Activator { get; } = new (gatewayClient);
-    internal ActivateJobsRequest Request { get; } = new ();
-    internal StreamActivatedJobsRequest StreamRequest { get; } = new ();
+    internal JobActivator Activator { get; } = new(gatewayClient);
+    internal ActivateJobsRequest Request { get; } = new();
+    internal StreamActivatedJobsRequest StreamRequest { get; } = new();
     internal byte ThreadCount { get; set; } = 1;
     internal ILoggerFactory LoggerFactory { get; } = loggerFactory;
     internal IJobClient JobClient { get; } = zeebeClient;

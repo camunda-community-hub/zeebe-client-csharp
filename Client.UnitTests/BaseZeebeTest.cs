@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -27,6 +27,7 @@ namespace Zeebe.Client;
 public class BaseZeebeTest : IDisposable
 {
     public readonly ILoggerFactory LoggerFactory = new NLogLoggerFactory();
+    private bool disposed;
     private Server server;
 
     protected GatewayTestService TestService { get; private set; }
@@ -57,7 +58,7 @@ public class BaseZeebeTest : IDisposable
     [TearDown]
     public void Stop()
     {
-        server.ShutdownAsync();//.Wait();
+        server.ShutdownAsync(); // .Wait();
         TestService.Requests.Clear();
     }
 
@@ -71,10 +72,31 @@ public class BaseZeebeTest : IDisposable
 
     public void Dispose()
     {
-        Stop();
-        ZeebeClient.Dispose();
-        TestService = null;
-        server = null;
-        ZeebeClient = null;
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposed)
+        {
+            return;
+        }
+
+        if (disposing)
+        {
+            if (server != null && TestService != null)
+            {
+                Stop();
+            }
+
+            ZeebeClient?.Dispose();
+            LoggerFactory?.Dispose();
+            TestService = null;
+            server = null;
+            ZeebeClient = null;
+        }
+
+        disposed = true;
     }
 }

@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,7 +37,7 @@ public class GatewayTestService : Gateway.GatewayBase
     ///     Contains the request handler, which return the specific response, for each specific type of request.
     ///     Per default the response for a specific type are an empty response.
     /// </summary>
-    private readonly Dictionary<Type, RequestHandler> typedRequestHandler = new ();
+    private readonly Dictionary<Type, RequestHandler> typedRequestHandler = new();
 
     private ConsumeMetadata metadataConsumer;
 
@@ -142,6 +142,7 @@ public class GatewayTestService : Gateway.GatewayBase
         return Task.FromResult((ThrowErrorResponse)HandleRequest(request, context));
     }
 
+    [Obsolete]
     public override Task<DeployProcessResponse> DeployProcess(DeployProcessRequest request, ServerCallContext context)
     {
         return Task.FromResult((DeployProcessResponse)HandleRequest(request, context));
@@ -193,7 +194,7 @@ public class GatewayTestService : Gateway.GatewayBase
     {
         return Task.FromResult((ModifyProcessInstanceResponse)HandleRequest(request, context));
     }
- 
+
     public override Task<BroadcastSignalResponse> BroadcastSignal(BroadcastSignalRequest request,
         ServerCallContext context)
     {
@@ -202,7 +203,7 @@ public class GatewayTestService : Gateway.GatewayBase
 
     public override Task<DeleteResourceResponse> DeleteResource(DeleteResourceRequest request, ServerCallContext context)
     {
-         return Task.FromResult((DeleteResourceResponse)HandleRequest(request, context));
+        return Task.FromResult((DeleteResourceResponse)HandleRequest(request, context));
     }
 
     public void ConsumeRequestHeaders(ConsumeMetadata consumer)

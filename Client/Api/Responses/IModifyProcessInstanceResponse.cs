@@ -1,4 +1,4 @@
-﻿namespace Zeebe.Client.Api.Responses;
+namespace Zeebe.Client.Api.Responses;
 
 /// <summary>
 ///     Response on a process instance to modification.

@@ -15,7 +15,7 @@ public class SetVariablesCommand(
     long elementInstanceKey)
     : ISetVariablesCommandStep1, ISetVariablesCommandStep2
 {
-    private readonly SetVariablesRequest request = new ()
+    private readonly SetVariablesRequest request = new()
     {
         ElementInstanceKey = elementInstanceKey
     };
@@ -44,8 +44,8 @@ public class SetVariablesCommand(
         return await Send(token: cancellationToken);
     }
 
-    public async Task<ISetVariablesResponse> SendWithRetry(TimeSpan? timespan = null, CancellationToken token = default)
+    public async Task<ISetVariablesResponse> SendWithRetry(TimeSpan? timeout = null, CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, token));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 }

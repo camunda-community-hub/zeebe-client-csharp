@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -37,12 +37,11 @@ public interface IFailJobCommandStep1
 
 public interface IFailJobCommandStep2 : IFinalCommandWithRetryStep<IFailJobResponse>
 {
-    ///
-    /// <returns></returns><summary>
+    /// <summary>
     ///     Set the error message of this failing job.
-    ///     <para>If the retries are zero then this error message will be used for the incident creation.
+    ///     <para>If the retries are zero then this error message will be used for the incident creation.</para>
     /// </summary>
-    /// <param name="errorMsg">the error msg for this failing job</param>
+    /// <param name="errorMsg">the error msg for this failing job.</param>
     /// <returns>
     ///     the builder for this command. Call <see cref="IFinalCommandStep{T}.Send" /> to complete the command and send it
     ///     to the broker.
@@ -66,5 +65,6 @@ public interface IFailJobCommandStep2 : IFinalCommandWithRetryStep<IFailJobRespo
     /// <returns>
     ///     the builder for this command. Call <see cref="IFinalCommandStep{T}.Send" /> to complete the command and send it
     ///     to the broker.
+    /// </returns>
     IFailJobCommandStep2 Variables(string variables);
 }

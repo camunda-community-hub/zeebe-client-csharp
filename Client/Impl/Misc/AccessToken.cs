@@ -6,6 +6,8 @@ namespace Zeebe.Client.Impl.Misc;
 /// <summary>
 ///     AccessToken, which consist of an token and a dueDate (expiryDate).
 /// </summary>
+/// <param name="token">the access token value.</param>
+/// <param name="dueDate">the expiry timestamp in milliseconds.</param>
 public class AccessToken(string token, long dueDate)
 {
     public string Token { get; set; } = token;
