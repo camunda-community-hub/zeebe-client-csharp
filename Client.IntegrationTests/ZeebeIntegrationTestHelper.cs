@@ -1,9 +1,7 @@
 using System;
-using System.IO;
 using System.Net;
 using System.Threading.Tasks;
 using DotNet.Testcontainers.Builders;
-using DotNet.Testcontainers.Images;
 using DotNet.Testcontainers.Networks;
 using Microsoft.Extensions.Logging;
 using NLog.Extensions.Logging;
@@ -121,9 +119,8 @@ public class ZeebeIntegrationTestHelper : IDisposable
 
     private IContainer CreateZeebeContainer(ILogger logger, INetwork network = null)
     {
-        var containerBuilder = new ContainerBuilder()
+        var containerBuilder = new ContainerBuilder($"camunda/zeebe:{version}")
             .WithLogger(logger)
-            .WithImage(new DockerImage("camunda", "zeebe", version))
             .WithPortBinding(ZeebePort, true)
             .WithOutputConsumer(Consume.RedirectStdoutAndStderrToConsole())
             .WithEnvironment("ZEEBE_BROKER_CLUSTER_PARTITIONSCOUNT", count.ToString());
@@ -140,7 +137,7 @@ public class ZeebeIntegrationTestHelper : IDisposable
                 .WithEnvironment("ZEEBE_BROKER_GATEWAY_SECURITY_ENABLED", "true")
                 .WithEnvironment("ZEEBE_BROKER_GATEWAY_SECURITY_CERTIFICATECHAINPATH", "/security/chain.cert.pem")
                 .WithEnvironment("ZEEBE_BROKER_GATEWAY_SECURITY_PRIVATEKEYPATH", "/security/private.key.pem")
-                .WithResourceMapping(new DirectoryInfo("./Resources/Broker"), "/security")
+                .WithResourceMapping(DirectoryPath.Of("./Resources/Broker"), DirectoryPath.Of("/security"))
                 .WithNetwork(network);
         }
 
@@ -150,9 +147,8 @@ public class ZeebeIntegrationTestHelper : IDisposable
 
     private IContainer CreatePostgresContainer(INetwork network, ILogger logger)
     {
-        var containerBuilder = new ContainerBuilder()
+        var containerBuilder = new ContainerBuilder("postgres")
             .WithLogger(logger)
-            .WithImage("postgres")
             .WithName("integration-postgres")
             .WithPortBinding(5432, true)
             .WithEnvironment("POSTGRES_DB", "bitnami_keycloak")
@@ -161,16 +157,16 @@ public class ZeebeIntegrationTestHelper : IDisposable
             .WithNetwork(network)
             .WithAutoRemove(true)
             .WithOutputConsumer(Consume.RedirectStdoutAndStderrToConsole())
-            .WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(5432));
+            .WithWaitStrategy(Wait.ForUnixContainer().UntilInternalTcpPortIsAvailable(5432));
 
         return containerBuilder.Build();
     }
 
     private IContainer CreateIdentityContainer(INetwork network, ILogger logger)
     {
-        var containerBuilder = new ContainerBuilder()
+        // identity and zeebe will have the same version
+        var containerBuilder = new ContainerBuilder($"camunda/identity:{version}")
             .WithLogger(logger)
-            .WithImage(new DockerImage("camunda", "identity", version)) // identity and zeebe will have the same version
             .WithName("integration-identity")
             .WithPortBinding(IdentityPort, true)
             .WithEnvironment("SERVER_PORT", IdentityPort.ToString())
@@ -200,9 +196,8 @@ public class ZeebeIntegrationTestHelper : IDisposable
 
     private IContainer CreateKeyCloakContainer(INetwork network, ILogger logger)
     {
-        var containerBuilder = new ContainerBuilder()
+        var containerBuilder = new ContainerBuilder("bitnamilegacy/keycloak:21.1.2")
             .WithLogger(logger)
-            .WithImage(new DockerImage("bitnamilegacy", "keycloak", "21.1.2"))
             .WithName("integration-keycloak")
             .WithPortBinding("8080", true)
             .WithEnvironment("KEYCLOAK_HTTP_RELATIVE_PATH", "/auth")
