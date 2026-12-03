@@ -142,6 +142,7 @@ public class GatewayTestService : Gateway.GatewayBase
         return Task.FromResult((ThrowErrorResponse)HandleRequest(request, context));
     }
 
+    [Obsolete]
     public override Task<DeployProcessResponse> DeployProcess(DeployProcessRequest request, ServerCallContext context)
     {
         return Task.FromResult((DeployProcessResponse)HandleRequest(request, context));
