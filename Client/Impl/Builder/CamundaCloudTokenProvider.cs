@@ -22,6 +22,7 @@ public class CamundaCloudTokenProvider : IAccessTokenSupplier, IDisposable
 
     private readonly ILogger<CamundaCloudTokenProvider> logger;
     private readonly PersistedAccessTokenCache persistedAccessTokenCache;
+    private bool disposed;
     private HttpClient httpClient;
     private HttpMessageHandler httpMessageHandler;
 
@@ -51,8 +52,24 @@ public class CamundaCloudTokenProvider : IAccessTokenSupplier, IDisposable
 
     public void Dispose()
     {
-        httpClient.Dispose();
-        httpMessageHandler.Dispose();
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposed)
+        {
+            return;
+        }
+
+        if (disposing)
+        {
+            httpClient?.Dispose();
+            httpMessageHandler?.Dispose();
+        }
+
+        disposed = true;
     }
 
     public static CamundaCloudTokenProviderBuilder Builder()

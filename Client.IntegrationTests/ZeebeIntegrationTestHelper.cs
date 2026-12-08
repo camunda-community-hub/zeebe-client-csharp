@@ -26,6 +26,7 @@ public class ZeebeIntegrationTestHelper : IDisposable
     private readonly string version;
     private IZeebeClient client;
     private int count = 1;
+    private bool disposed;
     private IContainer identityContainer;
     private IContainer keycloakContainer;
     private IContainer postgresContainer;
@@ -285,6 +286,32 @@ public class ZeebeIntegrationTestHelper : IDisposable
 
     public void Dispose()
     {
-        throw new NotImplementedException();
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    protected virtual void Dispose(bool disposing)
+    {
+        if (disposed)
+        {
+            return;
+        }
+
+        if (disposing)
+        {
+            client?.Dispose();
+            client = null;
+            postgresContainer?.DisposeAsync().AsTask().GetAwaiter().GetResult();
+            postgresContainer = null;
+            keycloakContainer?.DisposeAsync().AsTask().GetAwaiter().GetResult();
+            keycloakContainer = null;
+            identityContainer?.DisposeAsync().AsTask().GetAwaiter().GetResult();
+            identityContainer = null;
+            zeebeContainer?.DisposeAsync().AsTask().GetAwaiter().GetResult();
+            zeebeContainer = null;
+            LoggerFactory?.Dispose();
+        }
+
+        disposed = true;
     }
 }

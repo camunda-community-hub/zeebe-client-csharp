@@ -51,6 +51,7 @@ public sealed class JobWorker : IJobWorker
     private readonly double thresholdJobsActivation;
 
     private int currentJobsActive;
+    private volatile bool isDisposed;
     private volatile bool isRunning;
 
     internal JobWorker(JobWorkerBuilder builder)
@@ -73,18 +74,19 @@ public sealed class JobWorker : IJobWorker
     /// <inheritdoc />
     public void Dispose()
     {
-        source.Cancel();
-        // delay disposing, since poll and handler take some time to close
-        _ = Task.Delay(TimeSpan.FromMilliseconds(initialPollInterval.TotalMilliseconds * 2))
-        .ContinueWith(t =>
+        if (isDisposed)
         {
-            logger?.LogDebug(
-                "Job worker ({worker}) for job type {type} disposed.",
-                activateJobsRequest.Worker,
-                activateJobsRequest.Type);
-            source.Dispose();
-        });
+            return;
+        }
+
+        isDisposed = true;
         isRunning = false;
+        source.Cancel();
+        source.Dispose();
+        logger?.LogDebug(
+            "Job worker ({worker}) for job type {type} disposed.",
+            activateJobsRequest.Worker,
+            activateJobsRequest.Type);
     }
 
     /// <inheritdoc />
@@ -143,7 +145,7 @@ public sealed class JobWorker : IJobWorker
     private async Task StreamJobs(ITargetBlock<IJob> input, CancellationToken cancellationToken)
     {
         var pollInterval = initialPollInterval;
-        while (!source.IsCancellationRequested)
+        while (!cancellationToken.IsCancellationRequested)
         {
             try
             {
@@ -159,7 +161,7 @@ public sealed class JobWorker : IJobWorker
                     activateJobsRequest.Worker,
                     activateJobsRequest.Type);
 
-                while (!source.IsCancellationRequested)
+                while (!cancellationToken.IsCancellationRequested)
                 {
                     var currentJobs = Thread.VolatileRead(ref currentJobsActive);
 
@@ -219,7 +221,7 @@ public sealed class JobWorker : IJobWorker
     private async Task PollJobs(ITargetBlock<IJob> input, CancellationToken cancellationToken)
     {
         var pollInterval = initialPollInterval;
-        while (!source.IsCancellationRequested)
+        while (!cancellationToken.IsCancellationRequested)
         {
             var currentJobs = Thread.VolatileRead(ref currentJobsActive);
             if (currentJobs < thresholdJobsActivation)
