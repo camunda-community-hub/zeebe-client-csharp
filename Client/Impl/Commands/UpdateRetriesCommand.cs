@@ -12,7 +12,7 @@ namespace Zeebe.Client.Impl.Commands;
 public class UpdateRetriesCommand(Gateway.GatewayClient client, IAsyncRetryStrategy asyncRetryStrategy, long jobKey)
     : IUpdateRetriesCommandStep1, IUpdateRetriesCommandStep2
 {
-    private readonly UpdateJobRetriesRequest request = new ()
+    private readonly UpdateJobRetriesRequest request = new()
     {
         JobKey = jobKey
     };

@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,7 +28,7 @@ namespace Zeebe.Client.Impl.Commands;
 public class ThrowErrorCommand(GatewayClient client, IAsyncRetryStrategy asyncRetryStrategy, long jobKey)
     : IThrowErrorCommandStep1, IThrowErrorCommandStep2
 {
-    private readonly ThrowErrorRequest request = new ()
+    private readonly ThrowErrorRequest request = new()
     {
         JobKey = jobKey
     };
@@ -63,8 +63,8 @@ public class ThrowErrorCommand(GatewayClient client, IAsyncRetryStrategy asyncRe
         return await Send(token: cancellationToken);
     }
 
-    public async Task<IThrowErrorResponse> SendWithRetry(TimeSpan? timespan = null, CancellationToken token = default)
+    public async Task<IThrowErrorResponse> SendWithRetry(TimeSpan? timeout = null, CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, token));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 }

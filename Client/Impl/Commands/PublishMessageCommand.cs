@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,7 +28,7 @@ namespace Zeebe.Client.Impl.Commands;
 public class PublishMessageCommand(GatewayClient client, IAsyncRetryStrategy asyncRetryStrategy)
     : IPublishMessageCommandStep1, IPublishMessageCommandStep2, IPublishMessageCommandStep3
 {
-    private readonly PublishMessageRequest request = new ();
+    private readonly PublishMessageRequest request = new();
 
     public IPublishMessageCommandStep2 MessageName(string messageName)
     {
@@ -78,9 +78,9 @@ public class PublishMessageCommand(GatewayClient client, IAsyncRetryStrategy asy
         return await Send(token: cancellationToken);
     }
 
-    public async Task<IPublishMessageResponse> SendWithRetry(TimeSpan? timespan = null,
+    public async Task<IPublishMessageResponse> SendWithRetry(TimeSpan? timeout = null,
         CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, token));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 }

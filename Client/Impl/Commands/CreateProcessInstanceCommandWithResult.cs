@@ -20,7 +20,7 @@ public class CreateProcessInstanceCommandWithResult(
     private static readonly long DefaultGatewayBrokerTimeoutMillisecond = 20 * 1000;
     private static readonly long DefaultTimeoutAdditionMillisecond = 10 * 1000;
 
-    private readonly CreateProcessInstanceWithResultRequest createWithResultRequest = new () { Request = createRequest };
+    private readonly CreateProcessInstanceWithResultRequest createWithResultRequest = new() { Request = createRequest };
 
     /// <inheritdoc />
     public ICreateProcessInstanceWithResultCommandStep1 FetchVariables(IList<string> fetchVariables)
@@ -58,9 +58,9 @@ public class CreateProcessInstanceCommandWithResult(
         return await Send(token: cancellationToken);
     }
 
-    public async Task<IProcessInstanceResult> SendWithRetry(TimeSpan? timespan = null,
+    public async Task<IProcessInstanceResult> SendWithRetry(TimeSpan? timeout = null,
         CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, token));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 }

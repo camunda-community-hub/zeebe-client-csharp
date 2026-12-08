@@ -108,7 +108,7 @@ public class CamundaCloudClientBuilder : ICamundaCloudClientBuilder, ICamundaClo
 
     private string GetFromEnv(string key)
     {
-        char[] charsToTrim =[' ', '\''];
+        char[] charsToTrim = [' ', '\''];
         return Environment.GetEnvironmentVariable(key)?.Trim(charsToTrim);
     }
 }

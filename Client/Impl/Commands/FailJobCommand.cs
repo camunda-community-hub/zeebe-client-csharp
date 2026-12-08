@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,7 +28,7 @@ namespace Zeebe.Client.Impl.Commands;
 public class FailJobCommand(GatewayClient client, IAsyncRetryStrategy asyncRetryStrategy, long jobKey)
     : IFailJobCommandStep1, IFailJobCommandStep2
 {
-    private readonly FailJobRequest request = new ()
+    private readonly FailJobRequest request = new()
     {
         JobKey = jobKey
     };
@@ -69,8 +69,8 @@ public class FailJobCommand(GatewayClient client, IAsyncRetryStrategy asyncRetry
         return await Send(token: cancellationToken);
     }
 
-    public async Task<IFailJobResponse> SendWithRetry(TimeSpan? timespan = null, CancellationToken token = default)
+    public async Task<IFailJobResponse> SendWithRetry(TimeSpan? timeout = null, CancellationToken token = default)
     {
-        return await asyncRetryStrategy.DoWithRetry(() => Send(timespan, token));
+        return await asyncRetryStrategy.DoWithRetry(() => Send(timeout, token));
     }
 }
