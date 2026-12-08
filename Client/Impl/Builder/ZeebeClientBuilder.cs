@@ -64,7 +64,6 @@ internal class ZeebePlainClientBuilder : IZeebeClientFinalBuildStep
 
     private ChannelCredentials Credentials { get; set; }
 
-
     public IZeebeClientFinalBuildStep UseKeepAlive(TimeSpan keepAlive)
     {
         this.keepAlive = keepAlive;

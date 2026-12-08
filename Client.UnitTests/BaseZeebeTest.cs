@@ -1,4 +1,4 @@
-﻿//
+//
 //    Copyright (c) 2018 camunda services GmbH (info@camunda.com)
 //
 //    Licensed under the Apache License, Version 2.0 (the "License");
@@ -58,7 +58,7 @@ public class BaseZeebeTest : IDisposable
     [TearDown]
     public void Stop()
     {
-        server.ShutdownAsync();//.Wait();
+        server.ShutdownAsync(); // .Wait();
         TestService.Requests.Clear();
     }
 

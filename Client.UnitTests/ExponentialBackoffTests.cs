@@ -45,6 +45,7 @@ public sealed class ExponentialBackoffTests
             {
                 Assert.That(delay, Is.GreaterThan(previous));
             }
+
             previous = delay;
         }
     }
@@ -81,7 +82,7 @@ public sealed class ExponentialBackoffTests
         {
             Assert.That(delay, Is.InRange(lowerMaxBound, upperMaxBound));
         }
+
         Assert.That(delays.Distinct().Count(), Is.GreaterThan(1));
     }
 }
-
