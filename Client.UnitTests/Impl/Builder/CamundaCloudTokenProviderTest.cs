@@ -118,7 +118,7 @@ public class CamundaCloudTokenProviderTest
         _ = await TokenProvider.GetAccessTokenForRequestAsync();
 
         // when
-        Assert.DoesNotThrowAsync(async () => await TokenProvider.GetAccessTokenForRequestAsync());
+        await Assert.DoesNotThrowAsync(async () => await TokenProvider.GetAccessTokenForRequestAsync());
 
         // then
         Assert.AreEqual(2, MessageHandlerStub.RequestCount);
