@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net6.0;net7.0;net8.0</TargetFrameworks>
+    <TargetFramework>net8.0</TargetFramework>
     <Version>2.10.0</Version>
     <Authors>Christopher Zell</Authors>
     <Company/>
@@ -33,7 +33,7 @@
     <PackageVersion>2.10.0</PackageVersion>
     <RootNamespace>Zeebe.Client</RootNamespace>
     <Title>2.10.0</Title>
-    <LangVersion>default</LangVersion>
+    <LangVersion>latest</LangVersion>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
