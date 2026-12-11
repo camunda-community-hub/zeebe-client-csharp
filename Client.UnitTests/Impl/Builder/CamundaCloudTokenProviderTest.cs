@@ -57,6 +57,13 @@ public class CamundaCloudTokenProviderTest
         private bool _disposed;
         public int RequestCount { get; set; }
 
+        public HttpStatusCode ResponseStatusCode { get; set; } = HttpStatusCode.OK;
+
+        /// <summary>
+        ///     Body which is returned instead of the default access token response. May be null.
+        /// </summary>
+        public string ResponseBody { get; set; }
+
         protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
             CancellationToken cancellationToken)
         {
@@ -69,14 +76,15 @@ public class CamundaCloudTokenProviderTest
             Assert.AreEqual(queryString["audience"], _audience);
 
             RequestCount++;
-            var responseMessage = new HttpResponseMessage(HttpStatusCode.OK)
-            {
-                Content = new StringContent(@"{
+            var responseBody = ResponseBody ?? @"{
                     ""access_token"":""" + Token + @""",
                     ""token_type"":""bearer"",
                     ""expires_in"": " + ExpiresIn + @",
                     ""refresh_token"":""IwOGYzYTlmM2YxOTQ5MGE3YmNmMDFkNTVk"",
-                    ""scope"":""create""}")
+                    ""scope"":""create""}";
+            var responseMessage = new HttpResponseMessage(ResponseStatusCode)
+            {
+                Content = new StringContent(responseBody)
             };
 
             return responseMessage;
@@ -121,6 +129,48 @@ public class CamundaCloudTokenProviderTest
         Assert.DoesNotThrowAsync(async () => await TokenProvider.GetAccessTokenForRequestAsync());
 
         // then
+        Assert.AreEqual(2, MessageHandlerStub.RequestCount);
+    }
+
+    [TestCase(HttpStatusCode.Unauthorized)]
+    [TestCase(HttpStatusCode.BadRequest)]
+    public async Task ShouldThrowHttpRequestExceptionOnErrorResponse(HttpStatusCode statusCode)
+    {
+        // given
+        const string errorResponse =
+            @"{""error"":""invalid_client"",""error_description"":""Wrong client credentials""}";
+        MessageHandlerStub.ResponseStatusCode = statusCode;
+        MessageHandlerStub.ResponseBody = errorResponse;
+
+        // when
+        var exception = Assert.ThrowsAsync<HttpRequestException>(async () =>
+            await TokenProvider.GetAccessTokenForRequestAsync());
+
+        // then
+        Assert.AreEqual(statusCode, exception.StatusCode);
+        Assert.IsTrue(exception.Message.Contains(((int)statusCode).ToString()),
+            $"expected that the status code is part of the message '{exception.Message}'");
+        Assert.IsTrue(exception.Message.Contains(errorResponse),
+            $"expected that the error response is part of the message '{exception.Message}'");
+        Assert.AreEqual(1, MessageHandlerStub.RequestCount);
+        Assert.IsEmpty(Directory.GetFiles(TokenStoragePath), "expected that no token is persisted on failure");
+    }
+
+    [Test]
+    public async Task ShouldRequestNewTokenAfterFailedRequest()
+    {
+        // given
+        MessageHandlerStub.ResponseStatusCode = HttpStatusCode.Unauthorized;
+        MessageHandlerStub.ResponseBody = @"{""error"":""invalid_client""}";
+        Assert.ThrowsAsync<HttpRequestException>(async () => await TokenProvider.GetAccessTokenForRequestAsync());
+
+        // when
+        MessageHandlerStub.ResponseStatusCode = HttpStatusCode.OK;
+        MessageHandlerStub.ResponseBody = null;
+        var token = await TokenProvider.GetAccessTokenForRequestAsync();
+
+        // then
+        Assert.AreEqual("REQUESTED_TOKEN", token);
         Assert.AreEqual(2, MessageHandlerStub.RequestCount);
     }
 }
