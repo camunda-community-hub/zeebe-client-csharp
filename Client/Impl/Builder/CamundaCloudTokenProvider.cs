@@ -82,6 +82,17 @@ public class CamundaCloudTokenProvider : IAccessTokenSupplier, IDisposable
         var formContent = BuildRequestAccessTokenContent();
         var httpResponseMessage = await httpClient.PostAsync(authServer, formContent);
 
+        if (!httpResponseMessage.IsSuccessStatusCode)
+        {
+            var errorResponse = await httpResponseMessage.Content.ReadAsStringAsync();
+            throw new HttpRequestException(
+                $"Failed to request access token from '{authServer}'. " +
+                $"Status code: {(int)httpResponseMessage.StatusCode} ({httpResponseMessage.ReasonPhrase}). " +
+                $"Response: {errorResponse}",
+                null,
+                httpResponseMessage.StatusCode);
+        }
+
         // Code expects the following result:
         //
         //        {
