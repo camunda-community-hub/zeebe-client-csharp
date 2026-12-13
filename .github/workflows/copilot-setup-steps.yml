@@ -1,0 +1,33 @@
+name: "Copilot Setup Steps"
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+  pull_request:
+    paths:
+      - .github/workflows/copilot-setup-steps.yml
+
+jobs:
+  copilot-setup-steps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup .NET runtimes and SDK
+        uses: actions/setup-dotnet@v6.1.0
+        with:
+          dotnet-version: |
+            8.x
+            11.x
+
+      - name: Restore NuGet packages
+        run: dotnet restore Zeebe.sln
+
+      - name: Pre-pull Zeebe broker image for integration tests
+        run: docker pull camunda/zeebe:8.3.0
